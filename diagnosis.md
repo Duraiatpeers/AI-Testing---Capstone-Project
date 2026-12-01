@@ -5,7 +5,7 @@ Date:
 
 ---
 
-## Task 3 - Findings
+## Task 4 - Findings
 
 One row per finding. Every row needs real numbers from your own
 `results/ragas_scores.csv`. A finding with no number behind it scores nothing.
@@ -26,7 +26,7 @@ out. Honest uncertainty scores; confident guesses do not.
 
 ---
 
-## Task 4 - Quality gate
+## Task 5 - Quality gate
 
 ### My thresholds and why
 
@@ -61,7 +61,7 @@ finding, not a failure on your part.
 
 ---
 
-## Task 5 - Segment findings
+## Task 6 - Segment findings
 
 ### Averages per segment
 

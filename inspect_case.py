@@ -2,7 +2,7 @@
 What this does:
     Shows one evaluation case in full: the question, the chunks that were
     retrieved, the answer that came back, the ground truth, and the scores.
-    Use this before you write any finding in Task 3.
+    Use this before you write any finding in Task 4.
 
 Concepts it aligns to:
     Level 2 - a score tells you something is wrong; the retrieved context
@@ -15,7 +15,7 @@ How to run it:
     python inspect_case.py 4 --segments show row 4 of your segment run
 
 Why this reads a saved file and does not ask the assistant again:
-    The assistant's behaviour changes when you apply the fix in Task 4. If this
+    The assistant's behaviour changes when you apply the fix in Task 5. If this
     script re-asked the question, you would be looking at one answer while
     reading the scores of a different one. Your evaluation run saved the real
     evidence to results/ragas_cases.json - that is what you see here.

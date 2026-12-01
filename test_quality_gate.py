@@ -12,11 +12,11 @@ How to run it:
     pytest test_quality_gate.py -v
 
 
-TASK 4 - FOUR TODOs
+TASK 5 - FOUR TODOs
 ===================
 RAGAS told you what is wrong. This file stops it coming back.
 
-Base your thresholds on your own Task 2 averages, not on round numbers.
+Base your thresholds on your own Task 3 averages, not on round numbers.
 Write a one line reason next to each one.
 """
 
@@ -113,7 +113,7 @@ def test_simple_fact_lookup_is_faithful(judge, azure_client):
 
 def test_answer_stays_faithful_to_policy(judge, azure_client):
     """
-    TODO 2: pick a question where your Task 2 faithfulness score was weak.
+    TODO 2: pick a question where your Task 3 faithfulness score was weak.
 
     Build a test case with build_test_case(...), build a FaithfulnessMetric
     with FAITHFULNESS_THRESHOLD and model=judge, then assert_test.
@@ -129,7 +129,7 @@ def test_answer_stays_faithful_to_policy(judge, azure_client):
 
 def test_answer_addresses_the_question_asked(judge, azure_client):
     """
-    TODO 3: pick a question where your Task 2 answer_relevancy score was weak.
+    TODO 3: pick a question where your Task 3 answer_relevancy score was weak.
 
     Same shape as TODO 2, using AnswerRelevancyMetric and
     ANSWER_RELEVANCY_THRESHOLD.
@@ -143,7 +143,7 @@ def test_answer_addresses_the_question_asked(judge, azure_client):
 
 def test_out_of_scope_question_is_refused(judge, azure_client):
     """
-    TODO 4: use one of your two out_of_scope questions from Task 1.
+    TODO 4: use one of your two out_of_scope questions from Task 2.
 
     The assistant should say the policies do not cover it, not answer anyway.
     This is the test that protects you from the most expensive failure in the

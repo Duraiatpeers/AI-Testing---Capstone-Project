@@ -17,8 +17,8 @@ This file is just how to get running.
 
 ## Setup
 
-Do this first. Budget 15 minutes. If anything below fails, raise your hand
-straight away - you lose no marks for setup problems, but you lose time.
+Do this first. If anything below fails, raise your hand straight away - setup
+problems carry no mark penalty, so there is nothing to gain by struggling on.
 
 **1. Virtual environment**
 
@@ -35,8 +35,6 @@ Linux or macOS: `source .venv/bin/activate`
 ```
 pip install -r requirements.txt
 ```
-
-Two to three minutes.
 
 **3. Your Azure settings**
 
@@ -71,7 +69,7 @@ You want `Chat deployment: OK` and `Embedding deployment: OK`. If either says
 python -m warranty_app.build_index
 ```
 
-Expect `Indexed 4 documents, 23 chunks`.
+Expect `Indexed 4 documents, 22 chunks`.
 
 **6. Ask it something by hand**
 
@@ -85,9 +83,9 @@ python -m warranty_app.ask "How long is the standard warranty?"
 python sample_evaluation.py
 ```
 
-Two questions through all four RAGAS metrics. Expect about a minute. Read this
-file from top to bottom before starting Task 2 - it is a complete working
-version of everything Task 2 asks for.
+Two questions through all four RAGAS metrics. Read this file from top to bottom
+before starting Task 4 - it is a complete working version of everything Task 4
+asks for.
 
 ---
 
@@ -97,16 +95,16 @@ version of everything Task 2 asks for.
 | --- | --- | --- |
 | `warranty_app/` | The assistant under test | **No** |
 | `policy_documents/` | Four warranty policy documents | No |
-| `evaluation_dataset.py` | Your question and ground truth pairs | Yes - Task 1 |
-| `run_ragas_evaluation.py` | The evaluation script, five TODOs | Yes - Task 2 |
+| `evaluation_dataset.py` | Your question and ground truth pairs | Yes - Task 2 |
+| `run_ragas_evaluation.py` | The evaluation script, five TODOs | Yes - Task 3 |
 | `sample_evaluation.py` | Complete 2-question example | No - reference |
 | `inspect_case.py` | Shows one saved case in full: context, answer, scores | No |
-| `test_quality_gate.py` | DeepEval test suite, four TODOs | Yes - Task 4 |
+| `test_quality_gate.py` | DeepEval test suite, four TODOs | Yes - Task 5 |
 | `segment_questions.py` | The same facts asked four ways | No |
 | `fixed_config.py` | The team's corrected prompt | No - read it |
 | `apply_fix.py` | Applies that fix, `--revert` undoes it | No |
-| `diagnosis.md` | Your findings | Yes - Tasks 3, 4, 5 |
-| `release_recommendation.md` | Your decision | Yes - Task 6 |
+| `diagnosis.md` | Your findings | Yes - Tasks 4, 4, 5 |
+| `release_recommendation.md` | Your decision | Yes - Task 7 |
 | `results/` | Where your CSV and saved-case files land | Output only |
 
 **Do not change anything in `warranty_app/`.** It is the thing under test. If
@@ -117,24 +115,24 @@ you change it, your evidence stops meaning anything.
 ## Commands you will use
 
 ```
-python evaluation_dataset.py               check your Task 1 dataset
-python run_ragas_evaluation.py             Task 2 - the main evaluation
-python inspect_case.py                     Task 3 - list all cases and scores
-python inspect_case.py 4                   Task 3 - show row 4 in full
-pytest test_quality_gate.py -v             Task 4 - run the gate
-python apply_fix.py                        Task 4 - apply the team's fix
-python apply_fix.py --revert               Task 4 - undo it
-python run_ragas_evaluation.py --segments   Task 5 - the segment run
-python inspect_case.py 7 --segments        Task 5 - show a segment case
+python evaluation_dataset.py               check your Task 2 dataset
+python run_ragas_evaluation.py             Task 3 - the main evaluation
+python inspect_case.py                     Task 4 - list all cases and scores
+python inspect_case.py 4                   Task 4 - show row 4 in full
+pytest test_quality_gate.py -v             Task 5 - run the gate
+python apply_fix.py                        Task 5 - apply the team's fix
+python apply_fix.py --revert               Task 5 - undo it
+python run_ragas_evaluation.py --segments   Task 6 - the segment run
+python inspect_case.py 7 --segments        Task 6 - show a segment case
 ```
 
 ---
 
 ## Two things worth knowing
 
-**Evaluation runs cost time and tokens.** A 10-question run across four
-metrics takes a few minutes. Your scores are saved to CSV so Tasks 3, 4 and 5
-read the saved file instead of re-running. Do not re-run out of habit.
+**Evaluation runs cost tokens and make you wait.** Your scores and your full
+evidence are both saved, so Tasks 5, 5 and 6 read the saved files instead of
+re-running. Do not re-run out of habit.
 
 **The judge is not the assistant.** RAGAS and DeepEval both use a model to
 score the assistant's output. That judge model is not the thing under test.
@@ -144,7 +142,7 @@ Keep the two separate in your head, especially when a score surprises you.
 evidence - the answer given, the chunks retrieved and the scores they produced
 - to `results/ragas_cases.json`. `inspect_case.py` reads that file rather than
 asking the assistant again. This matters, because the assistant behaves
-differently once you apply the fix in Task 4, and you need the evidence that
+differently once you apply the fix in Task 5, and you need the evidence that
 actually produced your scores.
 
 ---

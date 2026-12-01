@@ -1,7 +1,7 @@
 """
 What this does:
     A complete, working RAGAS evaluation of two questions. This is your
-    reference for Task 2. Everything run_ragas_evaluation.py asks you to build
+    reference for Task 3. Everything run_ragas_evaluation.py asks you to build
     is shown here at small scale. You are allowed to copy this structure.
 
 Concepts it aligns to:
@@ -118,7 +118,7 @@ def main():
     judge_llm, judge_embeddings = build_judge_and_embeddings(azure_client)
     metrics = build_metrics(judge_llm, judge_embeddings)
 
-    print("Running the sample evaluation on 2 questions. This takes about a minute.")
+    print("Running the sample evaluation on 2 questions.")
     print()
 
     metric_names = ["context_recall", "context_precision", "faithfulness", "answer_relevancy"]
@@ -143,7 +143,7 @@ def main():
         print(row)
 
     print()
-    print("That is one full evaluation loop. Task 2 is the same thing over 10 questions,")
+    print("That is one full evaluation loop. Task 3 is the same thing over 10 questions,")
     print("with the per-question scores written to results/ragas_scores.csv.")
 
 

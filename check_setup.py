@@ -82,7 +82,7 @@ def main():
     if chat_ok and embedding_ok:
         print("All checks passed. Next: python -m warranty_app.build_index")
     else:
-        print("Something failed above. Raise your hand now, before Task 1.")
+        print("Something failed above. Raise your hand now, before Task 2.")
 
 
 if __name__ == "__main__":

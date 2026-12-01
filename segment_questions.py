@@ -1,6 +1,6 @@
 """
 What this does:
-    Holds the segment question set for Task 5. The same three warranty facts
+    Holds the segment question set for Task 6. The same three warranty facts
     are asked four different ways, as four different kinds of customer would
     type them. The ground truths are identical across all four segments.
 

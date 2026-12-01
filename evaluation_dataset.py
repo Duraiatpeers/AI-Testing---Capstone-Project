@@ -12,7 +12,7 @@ How to run it:
     (prints how many questions you have written, and the count per category)
 
 
-TASK 1 - WRITE TEN QUESTIONS
+TASK 2 - WRITE TEN QUESTIONS
 ============================
 
 Categories and how many of each:
@@ -30,7 +30,7 @@ Rules:
   3. For out_of_scope questions, the ground truth is a refusal: state that
      the policies do not cover this.
   4. Keep ground truths short and factual. Long hedged ground truths make
-     your faithfulness scores hard to read in Task 3.
+     your faithfulness scores hard to read in Task 4.
 
 One worked example is written for you below. Write nine more.
 """
@@ -42,7 +42,7 @@ EVALUATION_QUESTIONS = [
         "category": "simple_fact",
     },
 
-    # --- TASK 1: write your nine remaining entries below ---------------------
+    # --- TASK 2: write your nine remaining entries below ---------------------
     # Copy the shape of the example above. Keep the three keys on every entry.
 
     # {

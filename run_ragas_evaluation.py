@@ -1,18 +1,18 @@
 """
 What this does:
     Runs your evaluation dataset through the four core RAGAS metrics and saves
-    the per-question scores so you can diagnose from them in Task 3.
+    the per-question scores so you can diagnose from them in Task 4.
 
 Concepts it aligns to:
     Level 2 - RAG evaluation with RAGAS, and reading per-question scores
               rather than only an average
 
 How to run it:
-    python run_ragas_evaluation.py              (Task 2: your 10 questions)
-    python run_ragas_evaluation.py --segments   (Task 5: the segment question set)
+    python run_ragas_evaluation.py              (Task 3: your 10 questions)
+    python run_ragas_evaluation.py --segments   (Task 6: the segment question set)
 
 
-TASK 2 - FIVE TODOs
+TASK 3 - FIVE TODOs
 ===================
 There are five numbered TODO markers below. sample_evaluation.py is a complete
 working version of all five at two-question scale. Copy its structure.
@@ -61,13 +61,13 @@ def collect_responses(azure_client, questions):
     Return a list of dictionaries, one per question, each holding:
         question, answer, retrieved_chunks, ground_truth, category, segment
 
-    Not every question set has both category and segment. Your Task 1 dataset
-    has a category; the Task 5 segment set has a segment. Use
+    Not every question set has both category and segment. Your Task 2 dataset
+    has a category; the Task 6 segment set has a segment. Use
     entry.get("category", "") and entry.get("segment", "") so the same code
     works for both runs.
 
-    Print progress as you go - a 10 question run takes a few minutes and a
-    silent terminal is hard to trust.
+    Print progress as you go - a silent terminal is hard to trust while a
+    run is working through 10 questions.
     """
     collected = []
 
@@ -129,7 +129,7 @@ def score_one_question(metrics, record):
     and the number comes back on the result's .value attribute.
 
     The arguments differ per metric. This is the single most important thing
-    in Task 2, so look them up rather than guessing:
+    in Task 3, so look them up rather than guessing:
 
         context_recall      user_input, retrieved_contexts, reference
         context_precision   user_input, reference, retrieved_contexts
@@ -137,7 +137,7 @@ def score_one_question(metrics, record):
         answer_relevancy    user_input, response
 
     Notice that answer_relevancy never sees the retrieved context, and that
-    context_recall never sees the answer. Task 3 depends on you understanding
+    context_recall never sees the answer. Task 4 depends on you understanding
     why that matters.
     """
     scores = {}
@@ -158,8 +158,8 @@ def save_results(output_path, scored_rows):
     Columns: question, category, segment, then the four metric names in
     METRIC_NAMES.
 
-    Keep the segment column even on the Task 2 run, where it will be empty.
-    Task 5 writes to the same function and needs the segment labels in the
+    Keep the segment column even on the Task 3 run, where it will be empty.
+    Task 6 writes to the same function and needs the segment labels in the
     file - without them your segment results are unmarkable.
 
     Use the csv module. Create the results folder if it does not exist.
@@ -233,7 +233,7 @@ def save_full_cases(cases_file_name, collected, scored_rows):
     produced.
 
     This matters. The assistant's behaviour changes when you apply the fix in
-    Task 4, so re-asking a question later would show you different evidence
+    Task 5, so re-asking a question later would show you different evidence
     from the evidence that produced your scores. inspect_case.py reads this
     file instead of asking again.
     """
@@ -321,14 +321,14 @@ def main():
     running_segments = "--segments" in sys.argv
 
     if running_segments:
-        print("Running the SEGMENT evaluation (Task 5).")
+        print("Running the SEGMENT evaluation (Task 6).")
         run_evaluation(
             SEGMENT_QUESTIONS, "segment_scores.csv", "segment_cases.json", "segment"
         )
     else:
-        print("Running the MAIN evaluation (Task 2) on your 10 questions.")
+        print("Running the MAIN evaluation (Task 3) on your 10 questions.")
         if len(EVALUATION_QUESTIONS) < 10:
-            print(f"Warning: you only have {len(EVALUATION_QUESTIONS)} questions. Task 1 asks for 10.")
+            print(f"Warning: you only have {len(EVALUATION_QUESTIONS)} questions. Task 2 asks for 10.")
         run_evaluation(
             EVALUATION_QUESTIONS, "ragas_scores.csv", "ragas_cases.json", "category"
         )
